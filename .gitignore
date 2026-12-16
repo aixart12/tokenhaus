@@ -1,0 +1,16 @@
+# Binaries
+/bin/
+/tokenhaus
+*.exe
+*.test
+*.out
+coverage.*
+
+# Local config and secrets
+.env
+*.local.yaml
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
