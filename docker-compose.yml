@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Local stack: Tokenhaus plus Postgres with TimescaleDB.
+#   docker compose up --build
+# The API is then on http://localhost:8080. Change the passwords and the API
+# key before exposing this anywhere.
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_USER: tokenhaus
+      POSTGRES_PASSWORD: tokenhaus
+      POSTGRES_DB: tokenhaus
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./deploy/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tokenhaus -d tokenhaus"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  tokenhaus:
+    build: .
+    environment:
+      TOKENHAUS_DATABASE_URL: postgres://tokenhaus:tokenhaus@db:5432/tokenhaus?sslmode=disable
+      TOKENHAUS_LISTEN: ":8080"
+      TOKENHAUS_API_KEY: dev-key
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db-data:

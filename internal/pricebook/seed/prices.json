@@ -1,0 +1,9 @@
+{
+  "_comment": "Starter price book. Prices are micro-USD per million tokens (1 USD = 1000000). Rows are never edited: add a new row with a later valid_from when a price changes. These are list prices from the providers' public pricing pages on the valid_from date; check them before relying on the numbers.",
+  "prices": [
+    {"provider": "openai", "model": "gpt-4o", "input_per_mtok": 2500000, "output_per_mtok": 10000000, "cached_per_mtok": 1250000, "valid_from": "2024-10-01T00:00:00Z"},
+    {"provider": "openai", "model": "gpt-4o-mini", "input_per_mtok": 150000, "output_per_mtok": 600000, "cached_per_mtok": 75000, "valid_from": "2024-07-18T00:00:00Z"},
+    {"provider": "anthropic", "model": "claude-sonnet-4-20250514", "input_per_mtok": 3000000, "output_per_mtok": 15000000, "cached_per_mtok": 300000, "valid_from": "2025-05-22T00:00:00Z"},
+    {"provider": "anthropic", "model": "claude-3-5-haiku-20241022", "input_per_mtok": 800000, "output_per_mtok": 4000000, "cached_per_mtok": 80000, "valid_from": "2024-11-04T00:00:00Z"}
+  ]
+}

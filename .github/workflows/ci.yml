@@ -11,6 +11,22 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: timescale/timescaledb:latest-pg16
+        env:
+          POSTGRES_USER: tokenhaus
+          POSTGRES_PASSWORD: tokenhaus
+          POSTGRES_DB: tokenhaus_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tokenhaus"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      TOKENHAUS_TEST_DATABASE_URL: postgres://tokenhaus:tokenhaus@localhost:5432/tokenhaus_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
