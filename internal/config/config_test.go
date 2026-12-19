@@ -10,7 +10,7 @@ import (
 func env(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
 
 func TestFromEnv(t *testing.T) {
-	c, err := FromEnv(env(map[string]string{"TOKENHAUS_DATABASE_URL": "postgres://x"}))
+	c, err := FromEnv(env(map[string]string{"TOKENHAUS_DATABASE_URL": "postgres://x"})) //nolint:gosec // G101: test fixture URL, no credentials
 	if err != nil {
 		t.Fatal(err)
 	}
